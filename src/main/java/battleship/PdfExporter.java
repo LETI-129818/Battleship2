@@ -52,7 +52,6 @@ public class PdfExporter {
 
         } catch (IOException e) {
             System.err.println("Erro ao gerar o PDF: " + e.getMessage());
-            e.printStackTrace();
         }
     }
 }
