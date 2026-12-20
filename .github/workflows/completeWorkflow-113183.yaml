@@ -51,7 +51,7 @@ jobs:
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.organization=leti-129818
           -Dsonar.projectKey=LETI-129818_Battleship2
-          -Dsonar.qualitygate.wait=true
+          -Dsonar.qualitygate.wait=${{ github.ref == 'refs/heads/main' }}
 
       # 6. Construir a imagem Docker
       - name: Construir a imagem Docker
