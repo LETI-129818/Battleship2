@@ -3,7 +3,7 @@ name: Docker Build and Publish
 on:
   push:
     branches:
-      - '129818'
+      - 'main'
   workflow_dispatch:
 
 jobs:
