@@ -369,7 +369,7 @@ public class Game implements IGame
 	 * @param shots a list of positions representing the locations to fire shots at.
 	 *              The positions should be unique and valid within the bounds of the game board.
 	 *              The size of the list must be equal to {@code NUMBER_SHOTS}.
-	 * @throws IllegalAnnrgumentException if the list of shots is null, contains an invalid
+	 * @throws IllegalArgumentException if the list of shots is null, contains an invalid
 	 *                                  number of positions, or includes duplicate positions.
 	 */
 	public void fireShots(List<IPosition> shots)
