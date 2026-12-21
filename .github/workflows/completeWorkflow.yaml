@@ -57,6 +57,30 @@ jobs:
       - name: Construir a imagem Docker
         run: docker build -t leti129818/battleship-game:latest .
 
+      # Smoke test - LETI-123856
+      - name: Testar o servidor REST no contentor
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          docker run -d --name battleship-ci-test -p 127.0.0.1:18080:8080 leti129818/battleship-game:latest
+          trap 'docker logs battleship-ci-test || true; docker rm -f battleship-ci-test >/dev/null || true' EXIT
+
+          for i in {1..30}; do
+            if response=$(curl -fsS --max-time 3 \
+              -X POST http://127.0.0.1:18080/register \
+              -H "Content-Type: application/json" \
+              -d '{"playerName":"CI123856","callbackUrl":"http://127.0.0.1:9090"}'); then
+
+              echo "$response"
+              echo "$response" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["status"]=="REGISTERED" and d["gameId"] and d["shotsPerTurn"]==3'
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "O servidor não respondeu corretamente."
+          exit 1
+
       # 7. Publicar a imagem no Docker Hub (só no main)
       - name: Login no Docker Hub
         if: github.ref == 'refs/heads/main'
