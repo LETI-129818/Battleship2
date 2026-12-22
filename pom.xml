@@ -76,7 +76,7 @@
         <jetbrains.annotations.version>26.1.0</jetbrains.annotations.version>
 
         <!-- Apache Tomcat security update -->
-        <tomcat.version>10.1.63</tomcat.version>
+        <tomcat.version>11.0.30</tomcat.version>
     </properties>
 
     <!-- Override vulnerable transitive Tomcat dependencies -->
